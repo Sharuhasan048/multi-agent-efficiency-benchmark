@@ -1,0 +1,6 @@
+flowchart LR
+    T["Task Input<br/>Prompt & Fixtures"] --> P["Codex CLI<br/>Fresh Call #1 (Plan)"]
+    P --> A["Antigravity CLI (agy)<br/>Fresh Execution"]
+    A --> S["External Python Scorer<br/>Verify Candidate"]
+    S --> V["Codex CLI<br/>Fresh Call #2 (Review)"]
+    V --> R["Recorded Outcome<br/>ok, correct, timing, tokens"]

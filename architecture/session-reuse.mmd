@@ -1,0 +1,7 @@
+flowchart LR
+    T["Task Input<br/>Prompt & Fixtures"] --> P["Codex CLI<br/>Resumed Session (Plan)"]
+    P --> A["Antigravity CLI (agy)<br/>Resumed Session (Execute)"]
+    A --> S["External Python Scorer<br/>Verify Candidate"]
+    S --> V["Codex CLI<br/>Resumed Session (Verdict)"]
+    V --> R["Recorded Outcome<br/>Incremental Deltas & Score"]
+    R -. "Next task reuses session" .-> P

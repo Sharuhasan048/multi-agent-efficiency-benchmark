@@ -1,0 +1,5 @@
+flowchart LR
+    T["Task Input<br/>Prompt & Fixtures"] --> C["Codex CLI<br/>1 call (fresh or resumed)"]
+    C --> J["Structured JSON<br/>Candidate Artifacts"]
+    J --> S["External Python Scorer<br/>Unit Tests / MATLAB / KiCad"]
+    S --> R["Recorded Outcome<br/>ok, correct, timing, tokens"]

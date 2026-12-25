@@ -1,0 +1,1239 @@
+{
+  "study": "Does Multi-Agent AI Orchestration Actually Save Tokens?",
+  "total_observations": 54,
+  "total_task_classes": 7,
+  "agents": [
+    "Codex CLI",
+    "Antigravity CLI"
+  ],
+  "screening": {
+    "n_observations": 36,
+    "n_task_classes": 4,
+    "n_pairs": 3,
+    "task_classes": [
+      "T_ENGINEERING_SPEC",
+      "T_KICAD_ERC_VALIDATE",
+      "T_MATLAB_RLC_ANALYSIS",
+      "T_PY_CORRECTION"
+    ],
+    "workflows": {
+      "A_codex_only": {
+        "n": 12,
+        "ok": 12,
+        "correct": 12,
+        "total_ms": {
+          "sum": 125297,
+          "median": 9635.5,
+          "min": 7022,
+          "max": 16619
+        },
+        "plan_ms": {
+          "sum": 0,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "exec_ms": {
+          "sum": 125293,
+          "median": 9635.0,
+          "min": 7022,
+          "max": 16618
+        },
+        "handoff_ms": {
+          "sum": 0,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "verify_ms": {
+          "sum": 0,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "codex_input_tokens": {
+          "sum": 194534,
+          "median": 16439.0,
+          "min": 14631,
+          "max": 16747
+        },
+        "codex_cached_tokens": {
+          "sum": 113152,
+          "median": 8832.0,
+          "min": 8832,
+          "max": 16000
+        },
+        "codex_uncached_tokens": {
+          "sum": 81382,
+          "median": 7607.0,
+          "min": 747,
+          "max": 7915
+        },
+        "codex_output_tokens": {
+          "sum": 1004,
+          "median": 74.5,
+          "min": 36,
+          "max": 156
+        },
+        "codex_reasoning_tokens": {
+          "sum": 167,
+          "median": 0.0,
+          "min": 0,
+          "max": 76
+        }
+      },
+      "B_direct_delegation": {
+        "n": 12,
+        "ok": 12,
+        "correct": 12,
+        "total_ms": {
+          "sum": 431763,
+          "median": 33773.0,
+          "min": 26980,
+          "max": 52820
+        },
+        "plan_ms": {
+          "sum": 113204,
+          "median": 7646.5,
+          "min": 6385,
+          "max": 17234
+        },
+        "exec_ms": {
+          "sum": 202251,
+          "median": 15706.5,
+          "min": 13568,
+          "max": 22728
+        },
+        "handoff_ms": {
+          "sum": 15,
+          "median": 1.0,
+          "min": 0,
+          "max": 3
+        },
+        "verify_ms": {
+          "sum": 116293,
+          "median": 8732.0,
+          "min": 6145,
+          "max": 17021
+        },
+        "codex_input_tokens": {
+          "sum": 494556,
+          "median": 32908.5,
+          "min": 32769,
+          "max": 66292
+        },
+        "codex_cached_tokens": {
+          "sum": 317820,
+          "median": 17664.0,
+          "min": 17664,
+          "max": 50569
+        },
+        "codex_uncached_tokens": {
+          "sum": 176736,
+          "median": 15227.0,
+          "min": 8091,
+          "max": 15723
+        },
+        "codex_output_tokens": {
+          "sum": 1364,
+          "median": 95.0,
+          "min": 57,
+          "max": 204
+        },
+        "codex_reasoning_tokens": {
+          "sum": 192,
+          "median": 7.0,
+          "min": 0,
+          "max": 68
+        },
+        "agy_input_tokens": {
+          "sum": 175106,
+          "median": 2586.5,
+          "min": 2053,
+          "max": 32218
+        },
+        "agy_cache_read_tokens": {
+          "sum": 207268,
+          "median": 29406.0,
+          "min": 0,
+          "max": 30129
+        },
+        "agy_output_tokens": {
+          "sum": 7996,
+          "median": 344.5,
+          "min": 226,
+          "max": 1973
+        },
+        "agy_thinking_tokens": {
+          "sum": 6967,
+          "median": 292.5,
+          "min": 96,
+          "max": 1865
+        }
+      },
+      "C_session_reuse_delegation": {
+        "n": 12,
+        "ok": 12,
+        "correct": 12,
+        "total_ms": {
+          "sum": 433109,
+          "median": 34458.0,
+          "min": 27750,
+          "max": 54582
+        },
+        "plan_ms": {
+          "sum": 120199,
+          "median": 8302.0,
+          "min": 6603,
+          "max": 19448
+        },
+        "exec_ms": {
+          "sum": 204924,
+          "median": 17295.0,
+          "min": 14378,
+          "max": 20053
+        },
+        "handoff_ms": {
+          "sum": 16,
+          "median": 1.0,
+          "min": 1,
+          "max": 2
+        },
+        "verify_ms": {
+          "sum": 107970,
+          "median": 7972.5,
+          "min": 6026,
+          "max": 17403
+        },
+        "codex_input_tokens": {
+          "sum": 593564,
+          "median": 49133.0,
+          "min": 32879,
+          "max": 80203
+        },
+        "codex_cached_tokens": {
+          "sum": 562146,
+          "median": 44061.0,
+          "min": 25223,
+          "max": 74208
+        },
+        "codex_uncached_tokens": {
+          "sum": 31418,
+          "median": 616.0,
+          "min": 368,
+          "max": 7656
+        },
+        "codex_output_tokens": {
+          "sum": 1061,
+          "median": 68.0,
+          "min": 45,
+          "max": 153
+        },
+        "codex_reasoning_tokens": {
+          "sum": 113,
+          "median": 0.0,
+          "min": 0,
+          "max": 75
+        },
+        "agy_input_tokens": {
+          "sum": 580269,
+          "median": 50166.0,
+          "min": 31721,
+          "max": 63235
+        },
+        "agy_cache_read_tokens": {
+          "sum": 2121382,
+          "median": 171362.5,
+          "min": 0,
+          "max": 367337
+        },
+        "agy_output_tokens": {
+          "sum": 1993,
+          "median": 134.0,
+          "min": 59,
+          "max": 527
+        },
+        "agy_thinking_tokens": {
+          "sum": 950,
+          "median": 10.5,
+          "min": 9,
+          "max": 417
+        }
+      }
+    },
+    "paired_vs_A": {
+      "B_direct_delegation": {
+        "total_ms": {
+          "median_paired_savings_pct": -285.7,
+          "min_paired_savings_pct": -466.4,
+          "max_paired_savings_pct": -90.6,
+          "aggregate_savings_pct": -244.6,
+          "aggregate_change_pct": 244.6
+        },
+        "codex_input_tokens": {
+          "median_paired_savings_pct": -100.3,
+          "min_paired_savings_pct": -295.8,
+          "max_paired_savings_pct": -100.0,
+          "aggregate_savings_pct": -154.2,
+          "aggregate_change_pct": 154.2
+        },
+        "codex_cached_tokens": {
+          "median_paired_savings_pct": -100.0,
+          "min_paired_savings_pct": -472.6,
+          "max_paired_savings_pct": -100.0,
+          "aggregate_savings_pct": -180.9,
+          "aggregate_change_pct": 180.9
+        },
+        "codex_uncached_tokens": {
+          "median_paired_savings_pct": -100.1,
+          "min_paired_savings_pct": -2003.6,
+          "max_paired_savings_pct": -6.4,
+          "aggregate_savings_pct": -117.2,
+          "aggregate_change_pct": 117.2
+        },
+        "codex_output_tokens": {
+          "median_paired_savings_pct": -63.4,
+          "min_paired_savings_pct": -308.0,
+          "max_paired_savings_pct": 55.1,
+          "aggregate_savings_pct": -35.9,
+          "aggregate_change_pct": 35.9
+        }
+      },
+      "C_session_reuse_delegation": {
+        "total_ms": {
+          "median_paired_savings_pct": -238.6,
+          "min_paired_savings_pct": -487.0,
+          "max_paired_savings_pct": -110.3,
+          "aggregate_savings_pct": -245.7,
+          "aggregate_change_pct": 245.7
+        },
+        "codex_input_tokens": {
+          "median_paired_savings_pct": -199.3,
+          "min_paired_savings_pct": -445.7,
+          "max_paired_savings_pct": -103.2,
+          "aggregate_savings_pct": -205.1,
+          "aggregate_change_pct": 205.1
+        },
+        "codex_cached_tokens": {
+          "median_paired_savings_pct": -398.9,
+          "min_paired_savings_pct": -740.2,
+          "max_paired_savings_pct": -126.5,
+          "aggregate_savings_pct": -396.8,
+          "aggregate_change_pct": 396.8
+        },
+        "codex_uncached_tokens": {
+          "median_paired_savings_pct": 69.0,
+          "min_paired_savings_pct": -32.0,
+          "max_paired_savings_pct": 95.2,
+          "aggregate_savings_pct": 61.4,
+          "aggregate_change_pct": -61.4
+        },
+        "codex_output_tokens": {
+          "median_paired_savings_pct": -18.0,
+          "min_paired_savings_pct": -54.5,
+          "max_paired_savings_pct": 50.6,
+          "aggregate_savings_pct": -5.7,
+          "aggregate_change_pct": 5.7
+        }
+      }
+    },
+    "by_task": {
+      "T_ENGINEERING_SPEC": {
+        "A_codex_only": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 39309,
+            "median": 15668,
+            "min": 7022,
+            "max": 16619
+          },
+          "codex_input_tokens": {
+            "sum": 47389,
+            "median": 16379,
+            "min": 14631,
+            "max": 16379
+          },
+          "codex_cached_tokens": {
+            "sum": 26496,
+            "median": 8832,
+            "min": 8832,
+            "max": 8832
+          },
+          "codex_uncached_tokens": {
+            "sum": 20893,
+            "median": 7547,
+            "min": 5799,
+            "max": 7547
+          },
+          "codex_output_tokens": {
+            "sum": 108,
+            "median": 36,
+            "min": 36,
+            "max": 36
+          }
+        },
+        "B_direct_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 92794,
+            "median": 29858,
+            "min": 28380,
+            "max": 34556
+          },
+          "codex_input_tokens": {
+            "sum": 98307,
+            "median": 32769,
+            "min": 32769,
+            "max": 32769
+          },
+          "codex_cached_tokens": {
+            "sum": 52992,
+            "median": 17664,
+            "min": 17664,
+            "max": 17664
+          },
+          "codex_uncached_tokens": {
+            "sum": 45315,
+            "median": 15105,
+            "min": 15105,
+            "max": 15105
+          },
+          "codex_output_tokens": {
+            "sum": 248,
+            "median": 85,
+            "min": 78,
+            "max": 85
+          }
+        },
+        "C_session_reuse_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 107552,
+            "median": 35546,
+            "min": 34944,
+            "max": 37062
+          },
+          "codex_input_tokens": {
+            "sum": 138459,
+            "median": 41201,
+            "min": 32879,
+            "max": 64379
+          },
+          "codex_cached_tokens": {
+            "sum": 122585,
+            "median": 37092,
+            "min": 25223,
+            "max": 60270
+          },
+          "codex_uncached_tokens": {
+            "sum": 15874,
+            "median": 4109,
+            "min": 4109,
+            "max": 7656
+          },
+          "codex_output_tokens": {
+            "sum": 135,
+            "median": 45,
+            "min": 45,
+            "max": 45
+          }
+        }
+      },
+      "T_KICAD_ERC_VALIDATE": {
+        "A_codex_only": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 27807,
+            "median": 7454,
+            "min": 7411,
+            "max": 12942
+          },
+          "codex_input_tokens": {
+            "sum": 50241,
+            "median": 16747,
+            "min": 16747,
+            "max": 16747
+          },
+          "codex_cached_tokens": {
+            "sum": 33664,
+            "median": 8832,
+            "min": 8832,
+            "max": 16000
+          },
+          "codex_uncached_tokens": {
+            "sum": 16577,
+            "median": 7915,
+            "min": 747,
+            "max": 7915
+          },
+          "codex_output_tokens": {
+            "sum": 150,
+            "median": 50,
+            "min": 50,
+            "max": 50
+          }
+        },
+        "B_direct_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 128032,
+            "median": 42222,
+            "min": 32990,
+            "max": 52820
+          },
+          "codex_input_tokens": {
+            "sum": 198815,
+            "median": 66277,
+            "min": 66246,
+            "max": 66292
+          },
+          "codex_cached_tokens": {
+            "sum": 151676,
+            "median": 50563,
+            "min": 50544,
+            "max": 50569
+          },
+          "codex_uncached_tokens": {
+            "sum": 47139,
+            "median": 15714,
+            "min": 15702,
+            "max": 15723
+          },
+          "codex_output_tokens": {
+            "sum": 591,
+            "median": 200,
+            "min": 187,
+            "max": 204
+          }
+        },
+        "C_session_reuse_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 109884,
+            "median": 38632,
+            "min": 27750,
+            "max": 43502
+          },
+          "codex_input_tokens": {
+            "sum": 130964,
+            "median": 36878,
+            "min": 34030,
+            "max": 60056
+          },
+          "codex_cached_tokens": {
+            "sum": 129135,
+            "median": 36243,
+            "min": 33433,
+            "max": 59459
+          },
+          "codex_uncached_tokens": {
+            "sum": 1829,
+            "median": 597,
+            "min": 597,
+            "max": 635
+          },
+          "codex_output_tokens": {
+            "sum": 177,
+            "median": 59,
+            "min": 59,
+            "max": 59
+          }
+        }
+      },
+      "T_MATLAB_RLC_ANALYSIS": {
+        "A_codex_only": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 29693,
+            "median": 9552,
+            "min": 9160,
+            "max": 10981
+          },
+          "codex_input_tokens": {
+            "sum": 47587,
+            "median": 16445,
+            "min": 14697,
+            "max": 16445
+          },
+          "codex_cached_tokens": {
+            "sum": 26496,
+            "median": 8832,
+            "min": 8832,
+            "max": 8832
+          },
+          "codex_uncached_tokens": {
+            "sum": 21091,
+            "median": 7613,
+            "min": 5865,
+            "max": 7613
+          },
+          "codex_output_tokens": {
+            "sum": 369,
+            "median": 114,
+            "min": 99,
+            "max": 156
+          }
+        },
+        "B_direct_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 124426,
+            "median": 41349,
+            "min": 40327,
+            "max": 42750
+          },
+          "codex_input_tokens": {
+            "sum": 98664,
+            "median": 32888,
+            "min": 32882,
+            "max": 32894
+          },
+          "codex_cached_tokens": {
+            "sum": 52992,
+            "median": 17664,
+            "min": 17664,
+            "max": 17664
+          },
+          "codex_uncached_tokens": {
+            "sum": 45672,
+            "median": 15224,
+            "min": 15218,
+            "max": 15230
+          },
+          "codex_output_tokens": {
+            "sum": 345,
+            "median": 109,
+            "min": 105,
+            "max": 131
+          }
+        },
+        "C_session_reuse_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 96132,
+            "median": 32802,
+            "min": 30475,
+            "max": 32855
+          },
+          "codex_input_tokens": {
+            "sum": 172816,
+            "median": 57065,
+            "min": 35548,
+            "max": 80203
+          },
+          "codex_cached_tokens": {
+            "sum": 160418,
+            "median": 51030,
+            "min": 35180,
+            "max": 74208
+          },
+          "codex_uncached_tokens": {
+            "sum": 12398,
+            "median": 5995,
+            "min": 368,
+            "max": 6035
+          },
+          "codex_output_tokens": {
+            "sum": 347,
+            "median": 117,
+            "min": 77,
+            "max": 153
+          }
+        }
+      },
+      "T_PY_CORRECTION": {
+        "A_codex_only": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 28488,
+            "median": 9719,
+            "min": 7944,
+            "max": 10825
+          },
+          "codex_input_tokens": {
+            "sum": 49317,
+            "median": 16439,
+            "min": 16439,
+            "max": 16439
+          },
+          "codex_cached_tokens": {
+            "sum": 26496,
+            "median": 8832,
+            "min": 8832,
+            "max": 8832
+          },
+          "codex_uncached_tokens": {
+            "sum": 22821,
+            "median": 7607,
+            "min": 7607,
+            "max": 7607
+          },
+          "codex_output_tokens": {
+            "sum": 377,
+            "median": 125,
+            "min": 125,
+            "max": 127
+          }
+        },
+        "B_direct_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 86511,
+            "median": 28393,
+            "min": 26980,
+            "max": 31138
+          },
+          "codex_input_tokens": {
+            "sum": 98770,
+            "median": 32923,
+            "min": 32923,
+            "max": 32924
+          },
+          "codex_cached_tokens": {
+            "sum": 60160,
+            "median": 17664,
+            "min": 17664,
+            "max": 24832
+          },
+          "codex_uncached_tokens": {
+            "sum": 38610,
+            "median": 15259,
+            "min": 8091,
+            "max": 15260
+          },
+          "codex_output_tokens": {
+            "sum": 180,
+            "median": 60,
+            "min": 57,
+            "max": 63
+          }
+        },
+        "C_session_reuse_delegation": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 119541,
+            "median": 33972,
+            "min": 30987,
+            "max": 54582
+          },
+          "codex_input_tokens": {
+            "sum": 151325,
+            "median": 57857,
+            "min": 34745,
+            "max": 58723
+          },
+          "codex_cached_tokens": {
+            "sum": 150008,
+            "median": 57418,
+            "min": 34306,
+            "max": 58284
+          },
+          "codex_uncached_tokens": {
+            "sum": 1317,
+            "median": 439,
+            "min": 439,
+            "max": 439
+          },
+          "codex_output_tokens": {
+            "sum": 402,
+            "median": 134,
+            "min": 134,
+            "max": 134
+          }
+        }
+      }
+    }
+  },
+  "heavy_workloads": {
+    "n_observations": 18,
+    "n_task_classes": 3,
+    "n_pairs": 3,
+    "task_classes": [
+      "H_KICAD_SCH_FIX",
+      "H_MATLAB_MODEL_DEBUG",
+      "H_MULTIFILE_SOFTWARE"
+    ],
+    "reconciliation_checks_passed": 54,
+    "reconciliation_records": [
+      {
+        "workflow": "A_codex_resume",
+        "pair": 1,
+        "sum_delta_in": 70534,
+        "sum_delta_cached": 49808,
+        "sum_delta_out": 1805,
+        "exact_match": true
+      },
+      {
+        "workflow": "A_codex_resume",
+        "pair": 2,
+        "sum_delta_in": 63537,
+        "sum_delta_cached": 52292,
+        "sum_delta_out": 1828,
+        "exact_match": true
+      },
+      {
+        "workflow": "A_codex_resume",
+        "pair": 3,
+        "sum_delta_in": 63872,
+        "sum_delta_cached": 52490,
+        "sum_delta_out": 1827,
+        "exact_match": true
+      },
+      {
+        "workflow": "C_delegation_resume",
+        "pair": 1,
+        "sum_delta_in": 182954,
+        "sum_delta_cached": 173200,
+        "sum_delta_out": 319,
+        "exact_match": true
+      },
+      {
+        "workflow": "C_delegation_resume",
+        "pair": 2,
+        "sum_delta_in": 206724,
+        "sum_delta_cached": 196462,
+        "sum_delta_out": 372,
+        "exact_match": true
+      },
+      {
+        "workflow": "C_delegation_resume",
+        "pair": 3,
+        "sum_delta_in": 205398,
+        "sum_delta_cached": 195409,
+        "sum_delta_out": 350,
+        "exact_match": true
+      }
+    ],
+    "workflows": {
+      "A_codex_resume": {
+        "n": 9,
+        "ok": 9,
+        "correct": 6,
+        "total_ms": {
+          "sum": 275039,
+          "median": 26661,
+          "min": 19874,
+          "max": 46686
+        },
+        "plan_ms": {
+          "sum": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "exec_ms": {
+          "sum": 238810,
+          "median": 26135,
+          "min": 17013,
+          "max": 40481
+        },
+        "verify_ms": {
+          "sum": 36221,
+          "median": 3409,
+          "min": 180,
+          "max": 9257
+        },
+        "codex_delta_in": {
+          "sum": 197943,
+          "median": 21209,
+          "min": 18442,
+          "max": 26736
+        },
+        "codex_delta_cached": {
+          "sum": 154590,
+          "median": 20087,
+          "min": 6016,
+          "max": 25353
+        },
+        "codex_delta_uncached": {
+          "sum": 43353,
+          "median": 1383,
+          "min": 985,
+          "max": 12426
+        },
+        "codex_delta_out": {
+          "sum": 5460,
+          "median": 455,
+          "min": 454,
+          "max": 919
+        },
+        "codex_delta_reas": {
+          "sum": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "C_delegation_resume": {
+        "n": 9,
+        "ok": 9,
+        "correct": 6,
+        "total_ms": {
+          "sum": 487596,
+          "median": 49253,
+          "min": 36469,
+          "max": 99510
+        },
+        "plan_ms": {
+          "sum": 141234,
+          "median": 11174,
+          "min": 8575,
+          "max": 30026
+        },
+        "exec_ms": {
+          "sum": 200440,
+          "median": 19316,
+          "min": 17196,
+          "max": 33754
+        },
+        "verify_ms": {
+          "sum": 145910,
+          "median": 13619,
+          "min": 8742,
+          "max": 37577
+        },
+        "codex_delta_in": {
+          "sum": 595076,
+          "median": 42265,
+          "min": 41284,
+          "max": 121940
+        },
+        "codex_delta_cached": {
+          "sum": 565071,
+          "median": 42116,
+          "min": 41087,
+          "max": 111981
+        },
+        "codex_delta_uncached": {
+          "sum": 30005,
+          "median": 149,
+          "min": 117,
+          "max": 9996
+        },
+        "codex_delta_out": {
+          "sum": 1041,
+          "median": 48,
+          "min": 46,
+          "max": 275
+        },
+        "codex_delta_reas": {
+          "sum": 17,
+          "median": 0,
+          "min": 0,
+          "max": 10
+        },
+        "agy_raw_in": {
+          "sum": 41495,
+          "median": 4547,
+          "min": 2062,
+          "max": 7521
+        },
+        "agy_delta_cache_read": {
+          "sum": 285118,
+          "median": 31464,
+          "min": 30164,
+          "max": 33876
+        },
+        "agy_delta_out": {
+          "sum": 9010,
+          "median": 976,
+          "min": 703,
+          "max": 1359
+        },
+        "agy_delta_think": {
+          "sum": 2979,
+          "median": 330,
+          "min": 187,
+          "max": 538
+        }
+      }
+    },
+    "paired_C_vs_A": {
+      "total_ms": {
+        "median_paired_savings_pct": -76.6,
+        "min_paired_savings_pct": -206.9,
+        "max_paired_savings_pct": -14.8,
+        "aggregate_savings_pct": -77.3,
+        "aggregate_change_pct": 77.3
+      },
+      "codex_delta_in": {
+        "median_paired_savings_pct": -96.7,
+        "min_paired_savings_pct": -507.0,
+        "max_paired_savings_pct": -55.3,
+        "aggregate_savings_pct": -200.6,
+        "aggregate_change_pct": 200.6
+      },
+      "codex_delta_cached": {
+        "median_paired_savings_pct": -109.7,
+        "min_paired_savings_pct": -1408.0,
+        "max_paired_savings_pct": -63.3,
+        "aggregate_savings_pct": -265.5,
+        "aggregate_change_pct": 265.5
+      },
+      "codex_delta_uncached": {
+        "median_paired_savings_pct": 86.2,
+        "min_paired_savings_pct": -11.6,
+        "max_paired_savings_pct": 97.2,
+        "aggregate_savings_pct": 30.8,
+        "aggregate_change_pct": -30.8
+      },
+      "codex_delta_out": {
+        "median_paired_savings_pct": 89.4,
+        "min_paired_savings_pct": 39.6,
+        "max_paired_savings_pct": 95.0,
+        "aggregate_savings_pct": 80.9,
+        "aggregate_change_pct": -80.9
+      }
+    },
+    "by_task": {
+      "H_KICAD_SCH_FIX": {
+        "A_codex_resume": {
+          "n": 3,
+          "ok": 3,
+          "correct": 0,
+          "total_ms": {
+            "sum": 88163,
+            "median": 24299,
+            "min": 19874,
+            "max": 43990
+          },
+          "codex_delta_in": {
+            "sum": 65597,
+            "median": 20151,
+            "min": 20090,
+            "max": 25356
+          },
+          "codex_delta_cached": {
+            "sum": 40711,
+            "median": 11136,
+            "min": 11136,
+            "max": 18439
+          },
+          "codex_delta_uncached": {
+            "sum": 24886,
+            "median": 8954,
+            "min": 6917,
+            "max": 9015
+          },
+          "codex_delta_out": {
+            "sum": 1365,
+            "median": 455,
+            "min": 455,
+            "max": 455
+          }
+        },
+        "C_delegation_resume": {
+          "n": 3,
+          "ok": 3,
+          "correct": 0,
+          "total_ms": {
+            "sum": 175219,
+            "median": 61002,
+            "min": 50479,
+            "max": 63738
+          },
+          "codex_delta_in": {
+            "sum": 284930,
+            "median": 121706,
+            "min": 41284,
+            "max": 121940
+          },
+          "codex_delta_cached": {
+            "sum": 265012,
+            "median": 111944,
+            "min": 41087,
+            "max": 111981
+          },
+          "codex_delta_uncached": {
+            "sum": 19918,
+            "median": 9725,
+            "min": 197,
+            "max": 9996
+          },
+          "codex_delta_out": {
+            "sum": 577,
+            "median": 255,
+            "min": 47,
+            "max": 275
+          }
+        }
+      },
+      "H_MATLAB_MODEL_DEBUG": {
+        "A_codex_resume": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 105961,
+            "median": 34022,
+            "min": 25253,
+            "max": 46686
+          },
+          "codex_delta_in": {
+            "sum": 60723,
+            "median": 21072,
+            "min": 18442,
+            "max": 21209
+          },
+          "codex_delta_cached": {
+            "sum": 46251,
+            "median": 20087,
+            "min": 6016,
+            "max": 20148
+          },
+          "codex_delta_uncached": {
+            "sum": 14472,
+            "median": 1061,
+            "min": 985,
+            "max": 12426
+          },
+          "codex_delta_out": {
+            "sum": 1362,
+            "median": 454,
+            "min": 454,
+            "max": 454
+          }
+        },
+        "C_delegation_resume": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 188526,
+            "median": 45454,
+            "min": 43562,
+            "max": 99510
+          },
+          "codex_delta_in": {
+            "sum": 184146,
+            "median": 42265,
+            "min": 41720,
+            "max": 100161
+          },
+          "codex_delta_cached": {
+            "sum": 174411,
+            "median": 42116,
+            "min": 41574,
+            "max": 90721
+          },
+          "codex_delta_uncached": {
+            "sum": 9735,
+            "median": 149,
+            "min": 146,
+            "max": 9440
+          },
+          "codex_delta_out": {
+            "sum": 325,
+            "median": 51,
+            "min": 48,
+            "max": 226
+          }
+        }
+      },
+      "H_MULTIFILE_SOFTWARE": {
+        "A_codex_resume": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 80915,
+            "median": 26661,
+            "min": 26367,
+            "max": 27887
+          },
+          "codex_delta_in": {
+            "sum": 71623,
+            "median": 22512,
+            "min": 22375,
+            "max": 26736
+          },
+          "codex_delta_cached": {
+            "sum": 67628,
+            "median": 21206,
+            "min": 21069,
+            "max": 25353
+          },
+          "codex_delta_uncached": {
+            "sum": 3995,
+            "median": 1306,
+            "min": 1306,
+            "max": 1383
+          },
+          "codex_delta_out": {
+            "sum": 2733,
+            "median": 918,
+            "min": 896,
+            "max": 919
+          }
+        },
+        "C_delegation_resume": {
+          "n": 3,
+          "ok": 3,
+          "correct": 3,
+          "total_ms": {
+            "sum": 123851,
+            "median": 38129,
+            "min": 36469,
+            "max": 49253
+          },
+          "codex_delta_in": {
+            "sum": 126000,
+            "median": 41972,
+            "min": 41509,
+            "max": 42519
+          },
+          "codex_delta_cached": {
+            "sum": 125648,
+            "median": 41854,
+            "min": 41392,
+            "max": 42402
+          },
+          "codex_delta_uncached": {
+            "sum": 352,
+            "median": 117,
+            "min": 117,
+            "max": 118
+          },
+          "codex_delta_out": {
+            "sum": 139,
+            "median": 46,
+            "min": 46,
+            "max": 47
+          }
+        }
+      }
+    }
+  },
+  "cost_telemetry": {
+    "codex_usd_cost": null,
+    "codex_credits": null,
+    "antigravity_usd_cost": null,
+    "antigravity_credits": null,
+    "financial_savings_verified": false
+  },
+  "decision": "NO_GO for default delegation; keep Codex alone as default."
+}

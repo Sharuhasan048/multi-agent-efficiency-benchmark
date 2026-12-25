@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAWM-Free Codex-Antigravity Bridge Task Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "task_id",
+    "owner",
+    "target_agent",
+    "created_at",
+    "expires_at",
+    "max_duration_sec",
+    "max_handoffs",
+    "handoff_index",
+    "max_retries",
+    "retry_count",
+    "objective",
+    "operation_type",
+    "allowed_input_paths",
+    "allowed_output_paths",
+    "allowed_tools",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "session_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$" },
+    "owner": { "type": "string", "enum": ["codex", "human"] },
+    "target_agent": { "type": "string", "enum": ["fake", "agy", "codex", "manual"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "max_duration_sec": { "type": "integer", "minimum": 1, "maximum": 18000 },
+    "max_handoffs": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "handoff_index": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "max_retries": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "retry_count": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "objective": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "operation_type": {
+      "type": "string",
+      "enum": ["smoke_echo", "implement_patch", "analyze_readonly", "kicad_erc_validate", "benchmark_task"]
+    },
+    "allowed_input_paths": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 512 }, "maxItems": 64 },
+    "allowed_output_paths": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 512 }, "maxItems": 64 },
+    "allowed_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "filesystem_read",
+          "filesystem_write",
+          "python_test",
+          "kicad_cli_erc",
+          "codex_exec_readonly",
+          "codex_exec_workspace_write"
+        ]
+      },
+      "maxItems": 16
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+    },
+    "authorization_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

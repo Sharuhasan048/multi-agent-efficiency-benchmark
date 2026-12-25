@@ -1,0 +1,37 @@
+pair,task_class,workflow,total_ms,plan_ms,exec_ms,handoff_ms,verify_ms,codex_calls,codex_input_tokens,codex_cached_tokens,codex_uncached_tokens,codex_output_tokens,codex_reasoning_tokens,agy_calls,ok,correct,agy_input_tokens,agy_cache_read_tokens,agy_output_tokens,agy_thinking_tokens,evidence
+1,T_ENGINEERING_SPEC,A_codex_only,16619,0,16618,0,0,1,14631,8832,5799,36,0,0,True,True,,,,,fc=159.15494309189535 tau=0.001 topo=rc_lowpass
+1,T_ENGINEERING_SPEC,B_direct_delegation,34556,12667,14073,1,7815,2,32769,17664,15105,85,7,1,True,True,31702,0,292,252,fc=159.154943 tau=0.001 topo=rc_lowpass
+1,T_ENGINEERING_SPEC,C_session_reuse_delegation,34944,6804,16239,1,11900,2,32879,25223,7656,45,0,1,True,True,31721,0,225,177,fc=159.15494309189535 tau=0.001 topo=rc_lowpass
+1,T_KICAD_ERC_VALIDATE,A_codex_only,12942,0,12942,0,0,1,16747,8832,7915,50,0,0,True,True,,,,,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+1,T_KICAD_ERC_VALIDATE,B_direct_delegation,52820,17234,18564,1,17021,2,66292,50569,15723,200,8,1,True,True,32218,0,352,300,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+1,T_KICAD_ERC_VALIDATE,C_session_reuse_delegation,38632,12308,18954,1,7369,2,34030,33433,597,59,0,1,True,True,35094,29409,253,201,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+1,T_PY_CORRECTION,A_codex_only,10825,0,10824,0,0,1,16439,8832,7607,127,0,0,True,True,,,,,4/4 cases passed
+1,T_PY_CORRECTION,B_direct_delegation,28393,6411,14741,1,7240,2,32923,17664,15259,57,0,1,True,True,2279,29486,226,96,4/4 cases passed
+1,T_PY_CORRECTION,C_session_reuse_delegation,30987,7663,17297,1,6026,2,34745,34306,439,134,0,1,True,True,37787,60142,210,77,4/4 cases passed
+1,T_MATLAB_RLC_ANALYSIS,B_direct_delegation,42750,11655,20730,1,10364,2,32894,17664,15230,109,50,1,True,True,31776,0,1655,1515,all 6 RLC metrics within 0.5%
+1,T_MATLAB_RLC_ANALYSIS,A_codex_only,9160,0,9160,0,0,1,16445,8832,7613,99,38,0,True,True,,,,,all 6 RLC metrics within 0.5%
+1,T_MATLAB_RLC_ANALYSIS,C_session_reuse_delegation,32802,9469,15292,2,8039,2,35548,35180,368,153,75,1,True,True,40163,91864,527,417,all 6 RLC metrics within 0.5%
+2,T_KICAD_ERC_VALIDATE,A_codex_only,7454,0,7454,0,0,1,16747,16000,747,50,0,0,True,True,,,,,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+2,T_KICAD_ERC_VALIDATE,C_session_reuse_delegation,27750,6603,15007,2,6138,2,36878,36243,635,59,0,1,True,True,42588,124900,62,10,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+2,T_KICAD_ERC_VALIDATE,B_direct_delegation,42222,12567,16127,2,13526,2,66277,50563,15714,187,0,1,True,True,2086,30129,407,355,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+2,T_ENGINEERING_SPEC,B_direct_delegation,29858,7041,15921,0,6896,2,32769,17664,15105,85,17,1,True,True,31703,0,301,263,fc=159.1549 tau=0.001 topo=rc_lowpass
+2,T_ENGINEERING_SPEC,A_codex_only,15668,0,15668,0,0,1,16379,8832,7547,36,0,0,True,True,,,,,fc=159.15494309189535 tau=0.001 topo=rc_lowpass
+2,T_ENGINEERING_SPEC,C_session_reuse_delegation,35546,7817,17293,1,10435,2,41201,37092,4109,45,0,1,True,True,49022,154317,59,11,fc=159.15494309189535 tau=0.001 topo=rc_lowpass
+2,T_MATLAB_RLC_ANALYSIS,A_codex_only,10981,0,10981,0,0,1,16445,8832,7613,114,53,0,True,True,,,,,all 6 RLC metrics within 0.5%
+2,T_MATLAB_RLC_ANALYSIS,C_session_reuse_delegation,32855,9449,14378,2,9026,2,57065,51030,6035,117,38,1,True,True,51310,188408,126,9,all 6 RLC metrics within 0.5%
+2,T_MATLAB_RLC_ANALYSIS,B_direct_delegation,40327,7269,22728,1,10329,2,32882,17664,15218,105,35,1,True,True,31766,0,1973,1865,all 6 RLC metrics within 0.5%
+2,T_PY_CORRECTION,C_session_reuse_delegation,54582,17124,20053,2,17403,2,57857,57418,439,134,0,1,True,True,53580,223034,142,9,4/4 cases passed
+2,T_PY_CORRECTION,B_direct_delegation,31138,8024,15492,2,7620,2,32924,17664,15260,63,0,1,True,True,2059,29716,234,104,4/4 cases passed
+2,T_PY_CORRECTION,A_codex_only,9719,0,9718,0,0,1,16439,8832,7607,125,0,0,True,True,,,,,4/4 cases passed
+3,T_PY_CORRECTION,C_session_reuse_delegation,33972,8787,18472,1,6712,2,58723,58284,439,134,0,1,True,True,56162,257881,142,9,4/4 cases passed
+3,T_PY_CORRECTION,B_direct_delegation,26980,6547,14285,3,6145,2,32923,24832,8091,60,0,1,True,True,2369,29403,247,117,4/4 cases passed
+3,T_PY_CORRECTION,A_codex_only,7944,0,7943,0,0,1,16439,8832,7607,125,0,0,True,True,,,,,4/4 cases passed
+3,T_KICAD_ERC_VALIDATE,B_direct_delegation,32990,6385,14624,1,11980,2,66246,50544,15702,204,7,1,True,True,2804,29409,337,285,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+3,T_KICAD_ERC_VALIDATE,C_session_reuse_delegation,43502,19448,17443,1,6610,2,60056,59459,597,59,0,1,True,True,58658,293792,62,10,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+3,T_KICAD_ERC_VALIDATE,A_codex_only,7411,0,7411,0,0,1,16747,8832,7915,50,0,0,True,True,,,,,"vc=2 vt=label_dangling labels=['SIG_IN', 'SIG_OUT']"
+3,T_ENGINEERING_SPEC,A_codex_only,7022,0,7022,0,0,1,16379,8832,7547,36,0,0,True,True,,,,,fc=159.15494309189535 tau=0.001 topo=rc_lowpass
+3,T_ENGINEERING_SPEC,C_session_reuse_delegation,37062,7529,19126,1,10406,2,64379,60270,4109,45,0,1,True,True,60949,330298,59,11,fc=159.15494309189535 tau=0.001 topo=rc_lowpass
+3,T_ENGINEERING_SPEC,B_direct_delegation,28380,7103,13568,1,7708,2,32769,17664,15105,78,0,1,True,True,2291,29409,382,344,fc=159.1549 tau=0.001 topo=rc_lowpass
+3,T_MATLAB_RLC_ANALYSIS,A_codex_only,9552,0,9552,0,0,1,14697,8832,5865,156,76,0,True,True,,,,,all 6 RLC metrics within 0.5%
+3,T_MATLAB_RLC_ANALYSIS,B_direct_delegation,41349,10301,21398,1,9649,2,32888,17664,15224,131,68,1,True,True,2053,29716,1590,1471,all 6 RLC metrics within 0.5%
+3,T_MATLAB_RLC_ANALYSIS,C_session_reuse_delegation,30475,7198,15370,1,7906,2,80203,74208,5995,77,0,1,True,True,63235,367337,126,9,all 6 RLC metrics within 0.5%

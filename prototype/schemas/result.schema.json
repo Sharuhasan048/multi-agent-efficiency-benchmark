@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Codex-Antigravity Bridge Result Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "task_id",
+    "adapter",
+    "status",
+    "started_at",
+    "completed_at",
+    "elapsed_ms",
+    "exit_code",
+    "summary",
+    "changed_files",
+    "verification",
+    "usage",
+    "error",
+    "proposed_followups"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "session_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "adapter": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["SUCCEEDED", "FAILED", "BLOCKED", "CANCELLED", "EXPIRED", "UNKNOWN_OUTCOME"]
+    },
+    "started_at": { "type": "string" },
+    "completed_at": { "type": "string" },
+    "elapsed_ms": { "type": "integer", "minimum": 0 },
+    "exit_code": { "type": ["integer", "null"] },
+    "summary": { "type": "string", "maxLength": 4000 },
+    "changed_files": { "type": "array", "items": { "type": "string" } },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "evidence"],
+      "properties": {
+        "passed": { "type": ["boolean", "null"] },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "credits",
+        "cost_usd"
+      ],
+      "properties": {
+        "provider": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "input_tokens": { "type": ["integer", "null"] },
+        "cached_input_tokens": { "type": ["integer", "null"] },
+        "output_tokens": { "type": ["integer", "null"] },
+        "reasoning_tokens": { "type": ["integer", "null"] },
+        "credits": { "type": ["number", "null"] },
+        "cost_usd": { "type": ["number", "null"] }
+      }
+    },
+    "error": { "type": ["string", "null"] },
+    "proposed_followups": { "type": "array", "items": { "type": "string" } }
+  }
+}

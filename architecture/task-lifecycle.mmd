@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> Pending: Atomic task publication
+    Pending --> Validated: Schema, owner, digest, expiry checks
+    Pending --> Rejected: Invalid schema, path, or expired
+    Validated --> Claimed: Exclusive claim lock acquired
+    Validated --> Rejected: Duplicate claim blocked
+    Claimed --> Running: Child process spawned
+    Running --> Completed: Valid output within timeout
+    Running --> Failed: Non-zero exit or invalid output
+    Running --> TimedOut: Deadline exceeded (tree killed)
+    Running --> Cancelled: Cancellation signal (tree killed)
+    Running --> UnknownOutcome: Crash recovery (no auto-retry)
+    Completed --> [*]
+    Failed --> [*]
+    TimedOut --> [*]
+    Cancelled --> [*]
+    UnknownOutcome --> [*]
+    Rejected --> [*]
